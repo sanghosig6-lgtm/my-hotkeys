@@ -1,0 +1,18 @@
+name: Build
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o hotkeys.zip
+      - uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          sdk: v6.1.0
+          target: Android64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: my-hotkeys
+          path: ${{ steps.build.outputs.build-output }}
